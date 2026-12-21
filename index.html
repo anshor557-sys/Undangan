@@ -24,16 +24,22 @@ section{padding:60px 20px;max-width:700px;margin:auto}
 .countdown b{font-size:22px;display:block}
 input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
 footer{padding:30px;background:#f3e8d8;font-size:14px}
+#btnMusik{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:#b08d57;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:99;display:none}
 </style>
 </head>
 <body>
+
+<audio id="musik" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+<button id="btnMusik" onclick="toggleMusik()">🎵</button>
 
 <div class="cover">
   <h3>THE WEDDING OF</h3>
   <div class="nama">Andi & Sari</div>
   <p>Minggu, 20 Desember 2026</p>
   <p style="margin-top:25px">Kepada Yth.<br><b>Bapak/Ibu/Saudara/i</b></p>
-  <a class="btn" href="#isi">💌 Buka Undangan</a>
+  <a class="btn" href="#isi" onclick="putarMusik()">💌 Buka Undangan</a>
 </div>
 
 <div id="isi">
@@ -100,6 +106,17 @@ footer{padding:30px;background:#f3e8d8;font-size:14px}
 </div>
 
 <script>
+const musik=document.getElementById('musik');
+const btnMusik=document.getElementById('btnMusik');
+function putarMusik(){
+  musik.play();
+  btnMusik.style.display='block';
+  btnMusik.textContent='⏸️';
+}
+function toggleMusik(){
+  if(musik.paused){musik.play();btnMusik.textContent='⏸️';}
+  else{musik.pause();btnMusik.textContent='🎵';}
+}
 const target=new Date('2026-12-20T09:00:00').getTime();
 setInterval(()=>{
   let s=Math.max(0,target-Date.now());
