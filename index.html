@@ -3,136 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Undangan Pernikahan Andi & Sari</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<title>SMRP MARTAPURA</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth}
-body{background:#fdf8f3;color:#5b4a3f;text-align:center}
-.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;background:linear-gradient(rgba(255,248,240,.82),rgba(255,248,240,.82)),url('cover.jpg') center/cover}
-h3{letter-spacing:3px;font-weight:300}
-.nama{font-family:'Great Vibes',cursive;font-size:64px;color:#b08d57;margin:15px 0;line-height:1.1}
-.btn{display:inline-block;margin-top:25px;background:#b08d57;color:#fff;padding:13px 28px;border-radius:30px;text-decoration:none;border:0;cursor:pointer}
-section{padding:60px 20px;max-width:700px;margin:auto}
-.judul{font-family:'Great Vibes',cursive;font-size:44px;color:#b08d57;margin-bottom:15px}
-.card{background:#fff;padding:28px;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,.07);margin:18px 0}
-.foto{width:100%;border-radius:18px;margin:10px 0}
-.foto-bulat{width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid #b08d57;margin:10px auto;display:block}
-.galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.galeri img{width:100%;height:180px;object-fit:cover;border-radius:14px}
-.countdown{display:flex;justify-content:center;gap:10px;margin:20px 0}
-.countdown div{background:#b08d57;color:#fff;width:70px;padding:12px 0;border-radius:12px}
-.countdown b{font-size:22px;display:block}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
-footer{padding:30px;background:#f3e8d8;font-size:14px}
-#btnMusik{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:#b08d57;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:99;display:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f7f9fc;color:#1f2937}
+header{background:#1746d6;color:#fff;text-align:center;padding:34px 20px 30px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+header h1{font-size:32px;font-weight:900;letter-spacing:.5px;margin-bottom:14px}
+header .sub{font-weight:bold;margin-bottom:8px}
+header p{font-size:15px;line-height:1.5;opacity:.96}
+.menu{max-width:680px;margin:auto;padding:26px 18px 40px;display:flex;flex-direction:column;gap:22px}
+.card{display:flex;gap:20px;align-items:center;background:#fff;text-decoration:none;color:#1f2937;padding:26px 24px;border-radius:22px;box-shadow:0 3px 14px rgba(0,0,0,.06);border-top:5px solid #1746d6;transition:.2s}
+.card:active{transform:scale(.98)}
+.icon{width:76px;height:76px;min-width:76px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:36px}
+.card h2{font-size:25px;margin-bottom:7px}
+.card p{color:#64748b;font-size:17px;line-height:1.45}
+.biru{border-top-color:#1746d6}.biru .icon{background:#eaf1ff}
+.merah{border-top-color:#e11d48}.merah .icon{background:#fff1f2}
+.hijau{border-top-color:#059669}.hijau .icon{background:#ecfdf5}
+.ungu{border-top-color:#7c3aed}.ungu .icon{background:#f3efff}
+.oranye{border-top-color:#ea580c}.oranye .icon{background:#fff4e8}
+footer{text-align:center;color:#94a3b8;font-size:13px;padding:0 20px 30px}
 </style>
 </head>
 <body>
 
-<audio id="musik" loop>
-  <source src="https://bgm.kurashi-dougu-memo.com/_emdash/api/media/file/01M9Y3Z2AKVYPYA8YDGK82J60J.mp3" type="audio/mpeg">
-</audio>
-<button id="btnMusik" onclick="toggleMusik()">🎵</button>
+<header>
+  <h1>SMRP MARTAPURA</h1>
+  <p class="sub">Simpang Martapura/F [SMRP]</p>
+  <p>Jl. Cempaka Gg. Flamboyan RT. 0</p>
+  <p>NPWP: 1000 0000 0689 5166</p>
+  <p>Jl. Gg. Rahayu RT. 011 RW. 00 Martapura</p>
+</header>
 
-<div class="cover">
-  <h3>THE WEDDING OF</h3>
-  <div class="nama">Andi & Sari</div>
-  <p>Minggu, 20 Desember 2026</p>
-  <p style="margin-top:25px">Kepada Yth.<br><b>Bapak/Ibu/Saudara/i</b></p>
-  <a class="btn" href="#isi" onclick="putarMusik()">💌 Buka Undangan</a>
-</div>
+<main class="menu">
+  <a class="card biru" href="#">
+    <div class="icon">📋</div>
+    <div>
+      <h2>ListRH</h2>
+      <p>Akses data administrasi ListRH.</p>
+    </div>
+  </a>
 
-<div id="isi">
-<section>
-  <p>Assalamu'alaikum Warahmatullahi Wabarakatuh</p><br>
-  <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami:</p>
-  <div class="card">
-    <img class="foto-bulat" src="foto-andi.jpg" alt="Andi">
-    <div class="judul">Andi Pratama</div>
-    <p>Putra dari Bapak Ahmad & Ibu Fatimah</p>
-    <h2 style="margin:20px;color:#b08d57">&</h2>
-    <img class="foto-bulat" src="foto-sari.jpg" alt="Sari">
-    <div class="judul">Sari Dewi</div>
-    <p>Putri dari Bapak Budi & Ibu Ani</p>
-  </div>
-</section>
+  <a class="card merah" href="#">
+    <div class="icon">📊</div>
+    <div>
+      <h2>IKT & Sales Monitoring</h2>
+      <p>Laporan performa dan pencapaian sales.</p>
+    </div>
+  </a>
 
-<section>
-  <div class="judul">Our Moments</div>
-  <img class="foto" src="foto1.jpg" alt="Foto Berdua">
-  <div class="galeri">
-    <img src="foto2.jpg" alt="">
-    <img src="foto3.jpg" alt="">
-    <img src="foto4.jpg" alt="">
-    <img src="cover.jpg" alt="">
-  </div>
-</section>
+  <a class="card hijau" href="#">
+    <div class="icon">🧾</div>
+    <div>
+      <h2>Monitoring Kasir</h2>
+      <p>Input actual, sisa target, & laporan shift kasir.</p>
+    </div>
+  </a>
 
-<section>
-  <div class="judul">Save The Date</div>
-  <div class="countdown">
-    <div><b id="hari">0</b>Hari</div>
-    <div><b id="jam">0</b>Jam</div>
-    <div><b id="menit">0</b>Menit</div>
-    <div><b id="detik">0</b>Detik</div>
-  </div>
-  <div class="card">
-    <h3>AKAD NIKAH</h3><br>
-    <p><b>Minggu, 20 Desember 2026</b><br>Pukul 09.00 WITA</p>
-  </div>
-  <div class="card">
-    <h3>RESEPSI</h3><br>
-    <p><b>Minggu, 20 Desember 2026</b><br>Pukul 11.00 - 14.00 WITA<br><br>
-    Gedung Serbaguna Martapura<br>Jl. A. Yani, Martapura</p>
-    <a class="btn" href="https://maps.google.com/?q=Martapura" target="_blank">📍 Lihat Lokasi</a>
-  </div>
-</section>
+  <a class="card ungu" href="#">
+    <div class="icon">💸</div>
+    <div>
+      <h2>Settlement</h2>
+      <p>Rekonsiliasi pembayaran, EDC, & setoran kasir.</p>
+    </div>
+  </a>
 
-<section>
-  <div class="judul">RSVP & Ucapan</div>
-  <div class="card">
-    <input id="namaTamu" placeholder="Nama kamu">
-    <select id="hadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select>
-    <textarea id="ucapan" placeholder="Tulis ucapan & doa..."></textarea>
-    <button class="btn" style="width:100%" onclick="kirim()">Kirim Ucapan</button>
-    <div id="daftar" style="text-align:left;margin-top:20px"></div>
-  </div>
-</section>
+  <a class="card oranye" href="#">
+    <div class="icon">🚚</div>
+    <div>
+      <h2>Salah Kirim Warehouse</h2>
+      <p>Laporan item salah kirim, simpan ke Google Sheet & Print PDF.</p>
+    </div>
+  </a>
+</main>
 
-<footer>
-  Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.<br><br>
-  <b>Andi & Sari</b>
-</footer>
-</div>
+<footer>SMRP Martapura © 2026</footer>
 
-<script>
-const musik=document.getElementById('musik');
-const btnMusik=document.getElementById('btnMusik');
-function putarMusik(){
-  musik.play();
-  btnMusik.style.display='block';
-  btnMusik.textContent='⏸️';
-}
-function toggleMusik(){
-  if(musik.paused){musik.play();btnMusik.textContent='⏸️';}
-  else{musik.pause();btnMusik.textContent='🎵';}
-}
-const target=new Date('2026-12-20T09:00:00').getTime();
-setInterval(()=>{
-  let s=Math.max(0,target-Date.now());
-  document.getElementById('hari').textContent=Math.floor(s/86400000);
-  document.getElementById('jam').textContent=Math.floor(s/3600000)%24;
-  document.getElementById('menit').textContent=Math.floor(s/60000)%60;
-  document.getElementById('detik').textContent=Math.floor(s/1000)%60;
-},1000);
-function kirim(){
-  const n=document.getElementById('namaTamu').value;
-  const h=document.getElementById('hadir').value;
-  const u=document.getElementById('ucapan').value;
-  if(!n||!u) return alert('Isi nama dan ucapan dulu ya');
-  document.getElementById('daftar').innerHTML+=`<p><b>${n}</b> (${h})<br>${u}</p><hr style="margin:12px 0;border:0;border-top:1px solid #eee">`;
-  document.getElementById('namaTamu').value='';document.getElementById('ucapan').value='';
-}
-</script>
 </body>
 </html>
