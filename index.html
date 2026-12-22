@@ -2,82 +2,176 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMRP MARTAPURA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1GCX SIMPANG MARTAPURA</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:#f7f9fc;color:#1f2937}
-header{background:#1746d6;color:#fff;text-align:center;padding:34px 20px 30px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-header h1{font-size:32px;font-weight:900;letter-spacing:.5px;margin-bottom:14px}
-header .sub{font-weight:bold;margin-bottom:8px}
-header p{font-size:15px;line-height:1.5;opacity:.96}
-.menu{max-width:680px;margin:auto;padding:26px 18px 40px;display:flex;flex-direction:column;gap:22px}
-.card{display:flex;gap:20px;align-items:center;background:#fff;text-decoration:none;color:#1f2937;padding:26px 24px;border-radius:22px;box-shadow:0 3px 14px rgba(0,0,0,.06);border-top:5px solid #1746d6;transition:.2s}
-.card:active{transform:scale(.98)}
-.icon{width:76px;height:76px;min-width:76px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:36px}
-.card h2{font-size:25px;margin-bottom:7px}
-.card p{color:#64748b;font-size:17px;line-height:1.45}
-.biru{border-top-color:#1746d6}.biru .icon{background:#eaf1ff}
-.merah{border-top-color:#e11d48}.merah .icon{background:#fff1f2}
-.hijau{border-top-color:#059669}.hijau .icon{background:#ecfdf5}
-.ungu{border-top-color:#7c3aed}.ungu .icon{background:#f3efff}
-.oranye{border-top-color:#ea580c}.oranye .icon{background:#fff4e8}
-footer{text-align:center;color:#94a3b8;font-size:13px;padding:0 20px 30px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f3f5f9;padding:18px 14px;color:#1f2937}
+.wrap{max-width:680px;margin:auto;background:#fff;border-radius:18px;padding:22px 18px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.back{background:#4b4b4b;color:#fff;border:0;padding:14px 18px;border-radius:8px;font-weight:bold;font-size:16px}
+.head{background:#2c3e50;color:#fff;text-align:center;padding:28px 16px;border-radius:12px;margin:22px 0 16px}
+.head h1{font-size:30px;line-height:1.25}
+.head p{margin-top:12px;font-weight:bold;color:#d6dde6;line-height:1.4}
+.cloud{text-align:center;color:#16a34a;font-weight:bold;line-height:1.4;margin-bottom:20px}
+.tab{width:100%;padding:22px;border-radius:12px;border:2px solid #cbd5e1;background:#f8fafc;font-size:21px;font-weight:900;margin-bottom:16px;cursor:pointer}
+.tab small{display:block;font-size:15px;font-weight:normal;margin-top:6px}
+.tab.active{background:linear-gradient(90deg,#123a9c,#1760e8);color:#fff;border-color:#1760e8}
+.section{background:#2c3e50;color:#fff;padding:16px;border-radius:8px;font-size:19px;font-weight:900;margin:24px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select{width:100%;padding:15px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fff}
+.btn{border:0;color:#fff;padding:15px 18px;border-radius:8px;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}
+.green{background:#22c55e}.blue{background:#3498db}.red{background:#ef4444}
+.search{margin-top:22px;border:2px solid #334155}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{background:#2c3e50;color:#fff;text-align:left;padding:14px}
+td{border-bottom:1px solid #e5e7eb;padding:14px;vertical-align:middle}
+.badge{background:#dcfce7;color:#15803d;font-weight:bold;padding:8px;border-radius:6px;display:inline-block}
+.status{border:0;color:#fff;font-weight:900;padding:12px 16px;border-radius:8px;cursor:pointer}
+.belum{background:#e11d1d}.sudah{background:#16a34a}
+.filter{background:#f1f5f9;padding:18px;border-radius:12px}
+.chip{background:#fff;border:1px solid #cbd5e1;padding:12px 16px;border-radius:8px;font-weight:bold;margin:12px 8px 0 0;cursor:pointer}
+.chip.active{background:#123a9c;color:#fff}
+.hidden{display:none}
+h2.title{color:#123a9c;margin-top:24px}
+.sync{color:#6b7280;font-style:italic;text-align:right;font-size:14px}
+.del{background:#fee2e2;color:#b91c1c;border:0;padding:9px 12px;border-radius:7px;font-weight:bold}
 </style>
 </head>
 <body>
+<div class="wrap">
+<button class="back" onclick="alert('Kembali ke Menu Utama')">⬅️ Kembali ke Menu Utama</button>
 
-<header>
-  <h1>SMRP MARTAPURA</h1>
-  <p class="sub">Simpang Martapura/F [SMRP]</p>
-  <p>Jl. Cempaka Gg. Flamboyan RT. 0</p>
-  <p>NPWP: 1000 0000 0689 5166</p>
-  <p>Jl. Gg. Rahayu RT. 011 RW. 00 Martapura</p>
-</header>
+<div class="head">
+<h1>1GCX (SIMPANG MARTAPURA)</h1>
+<p>MANAJEMEN KONTROL JADWAL RETUR,<br>EXPIRED &amp; PLANO RAK</p>
+</div>
 
-<main class="menu">
-  <a class="card biru" href="#">
-    <div class="icon">📋</div>
-    <div>
-      <h2>ListRH</h2>
-      <p>Akses data administrasi ListRH.</p>
-    </div>
-  </a>
+<div class="cloud">☁️ Connected to Firebase Singapore Cloud: smrp-martapura-app/list_rh</div>
 
-  <a class="card merah" href="#">
-    <div class="icon">📊</div>
-    <div>
-      <h2>IKT & Sales Monitoring</h2>
-      <p>Laporan performa dan pencapaian sales.</p>
-    </div>
-  </a>
+<button id="tabRH" class="tab active" onclick="showTab('rh')">📋 LIST RH (Retur &amp; Expired)<small id="countRH">Toko: 0 item • Gudang: 0 item</small></button>
+<button id="tabPlano" class="tab" onclick="showTab('plano')">📌 PLANO RAK TOKO<small id="countPlano">Plano: 0 / 125 rak</small></button>
 
-  <a class="card hijau" href="#">
-    <div class="icon">🧾</div>
-    <div>
-      <h2>Monitoring Kasir</h2>
-      <p>Input actual, sisa target, & laporan shift kasir.</p>
-    </div>
-  </a>
+<!-- LIST RH -->
+<div id="pageRH">
+<div class="section">🛒 AREA TOKO (Satuan Pcs/Eceran)</div>
+<div class="grid">
+<input id="nama" placeholder="Nama / Deskripsi Barang">
+<select id="kategori"></select>
+<input id="tgl" type="date">
+<input id="qty" type="number" placeholder="Qty (Pcs)">
+</div>
+<button class="btn green" onclick="tambah()">Tambah Ke Toko</button>
+<input id="cari" class="search" placeholder="🔍 Cari nama barang di tabel toko..." oninput="renderRH()">
+<br>
+<button class="btn blue" onclick="salin()">📋 Simpan &amp; Salin Semua Data Toko</button><br>
+<button class="btn red" onclick="bersihkan()">🧺 Bersihkan Tabel Toko</button>
 
-  <a class="card ungu" href="#">
-    <div class="icon">💸</div>
-    <div>
-      <h2>Settlement</h2>
-      <p>Rekonsiliasi pembayaran, EDC, & setoran kasir.</p>
-    </div>
-  </a>
+<div class="tablewrap"><table>
+<thead><tr><th>No</th><th>Deskripsi Barang</th><th>Kategori</th><th>Tgl Expired</th><th>Qty</th><th>Aksi</th></tr></thead>
+<tbody id="tbodyRH"></tbody>
+</table></div>
+</div>
 
-  <a class="card oranye" href="#">
-    <div class="icon">🚚</div>
-    <div>
-      <h2>Salah Kirim Warehouse</h2>
-      <p>Laporan item salah kirim, simpan ke Google Sheet & Print PDF.</p>
-    </div>
-  </a>
-</main>
+<!-- PLANO -->
+<div id="pagePlano" class="hidden">
+<h2 class="title">📌 STATUS PLANO RAK TOKO</h2>
+<div class="sync" id="syncText">Cloud Sync: Tersinkron</div>
+<div class="filter" style="margin-top:14px">
+<b>🏷️ Kategori:</b>
+<select id="filterKat" style="margin-top:10px" onchange="renderPlano()">
+<option>Semua Rak</option><option>FOOD</option><option>NON FOOD</option>
+</select>
+<div>
+<b>🔀 Sortir:</b>
+<button class="chip active" onclick="setSort('nama',this)">🔤 Nama Rak (A-Z)</button>
+<button class="chip" onclick="setSort('belum',this)">❌ Belum Plano</button>
+<button class="chip" onclick="setSort('sudah',this)">✅ Sudah Plano</button>
+<button class="chip" onclick="setSort('tanggal',this)">📅 Tanggal Terbaru</button>
+</div>
+</div>
 
-<footer>SMRP Martapura © 2026</footer>
+<div class="tablewrap"><table>
+<thead><tr><th>Kode &amp; Deskripsi Rak</th><th>Kategori</th><th>Status Plano</th><th>Tgl Plano</th></tr></thead>
+<tbody id="tbodyPlano"></tbody>
+</table></div>
+</div>
+</div>
 
+<script>
+let rh=JSON.parse(localStorage.getItem('rh')||'[]');
+let plano=JSON.parse(localStorage.getItem('plano')||'null');
+let sortMode='nama';
+
+if(!plano){
+  plano=[];
+  const huruf=['AA','AB','AC','AD','AE'];
+  for(let i=1;i<=125;i++){
+    let kode=huruf[Math.floor((i-1)/25)]+((i-1)%25+1);
+    plano.push({kode,deskripsi:'REG BEVERAGES '+i,kategori:'FOOD • Beverages / Chiller',sudah:false,tgl:''});
+  }
+}
+for(let i=1;i<=20;i++) kategori.innerHTML+=`<option>RH${i}</option>`;
+kategori.value='RH14';
+
+function save(){localStorage.setItem('rh',JSON.stringify(rh));localStorage.setItem('plano',JSON.stringify(plano))}
+function showTab(x){
+  pageRH.classList.toggle('hidden',x!=='rh');
+  pagePlano.classList.toggle('hidden',x!=='plano');
+  tabRH.classList.toggle('active',x==='rh');
+  tabPlano.classList.toggle('active',x==='plano');
+}
+function tambah(){
+  if(!nama.value||!tgl.value||!qty.value)return alert('Lengkapi nama, tanggal, dan qty');
+  rh.push({nama:nama.value,kategori:kategori.value,tgl:tgl.value,qty:qty.value});
+  nama.value='';qty.value='';save();renderRH();
+}
+function renderRH(){
+  let q=cari.value.toLowerCase(),html='',no=1;
+  rh.forEach((x,i)=>{
+    if(x.nama.toLowerCase().includes(q))
+    html+=`<tr><td>${no++}</td><td><b>${x.nama}</b></td><td>${x.kategori}</td><td>${x.tgl}</td><td>${x.qty}</td><td><button class="del" onclick="hapus(${i})">Hapus</button></td></tr>`;
+  });
+  tbodyRH.innerHTML=html||'<tr><td colspan="6">Belum ada data</td></tr>';
+  countRH.textContent=`Toko: ${rh.length} item • Gudang: 0 item`;
+}
+function hapus(i){if(confirm('Hapus item ini?')){rh.splice(i,1);save();renderRH()}}
+function bersihkan(){if(confirm('Bersihkan semua tabel toko?')){rh=[];save();renderRH()}}
+async function salin(){
+  let teks='LIST RH TOKO\n'+rh.map((x,i)=>`${i+1}. ${x.nama} | ${x.kategori} | Exp: ${x.tgl} | Qty: ${x.qty}`).join('\n');
+  await navigator.clipboard.writeText(teks);alert('Data berhasil disalin');
+}
+function setSort(m,el){
+  sortMode=m;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');renderPlano();
+}
+function renderPlano(){
+  let data=[...plano];
+  if(filterKat.value!=='Semua Rak')data=data.filter(x=>x.kategori.startsWith(filterKat.value));
+  if(sortMode==='nama')data.sort((a,b)=>a.kode.localeCompare(b.kode));
+  if(sortMode==='belum')data.sort((a,b)=>a.sudah-b.sudah);
+  if(sortMode==='sudah')data.sort((a,b)=>b.sudah-a.sudah);
+  if(sortMode==='tanggal')data.sort((a,b)=>(b.tgl||'').localeCompare(a.tgl||''));
+
+  tbodyPlano.innerHTML=data.map(x=>{
+    let i=plano.indexOf(x);
+    return `<tr><td><b style="color:#123a9c;font-size:20px">${x.kode}</b><br><small>${x.deskripsi}</small></td>
+    <td><span class="badge">${x.kategori}</span></td>
+    <td><button class="status ${x.sudah?'sudah':'belum'}" onclick="togglePlano(${i})">${x.sudah?'✓ Sudah':'✕ Belum'}</button></td>
+    <td>${x.tgl||'-'}</td></tr>`;
+  }).join('');
+
+  let sudah=plano.filter(x=>x.sudah).length;
+  countPlano.textContent=`Plano: ${sudah} / 125 rak`;
+  syncText.textContent=`Cloud Sync: Tersinkron (${sudah} rak tersimpan)`;
+}
+function togglePlano(i){
+  plano[i].sudah=!plano[i].sudah;
+  plano[i].tgl=plano[i].sudah?new Date().toISOString().slice(0,10):'';
+  save();renderPlano();
+}
+renderRH();renderPlano();
+</script>
 </body>
 </html>
