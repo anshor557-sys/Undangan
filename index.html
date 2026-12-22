@@ -7,22 +7,22 @@
 <script>
 function openPage(id){
   document.getElementById('home').style.display='none';
-  var pages=document.querySelectorAll('.page');
-  for(var i=0;i<pages.length;i++) pages[i].style.display='none';
+  var p=document.querySelectorAll('.page');
+  for(var i=0;i<p.length;i++)p[i].style.display='none';
   document.getElementById('page-'+id).style.display='block';
   window.scrollTo(0,0);
 }
 function goHome(){
-  var pages=document.querySelectorAll('.page');
-  for(var i=0;i<pages.length;i++) pages[i].style.display='none';
+  var p=document.querySelectorAll('.page');
+  for(var i=0;i<p.length;i++)p[i].style.display='none';
   document.getElementById('home').style.display='block';
   window.scrollTo(0,0);
 }
 function showTab(x){
-  document.getElementById('pageRH').style.display = x==='rh' ? 'block' : 'none';
-  document.getElementById('pagePlano').style.display = x==='plano' ? 'block' : 'none';
-  document.getElementById('tabRH').className = 'tab' + (x==='rh' ? ' active' : '');
-  document.getElementById('tabPlano').className = 'tab' + (x==='plano' ? ' active' : '');
+  document.getElementById('pageRH').style.display=x==='rh'?'block':'none';
+  document.getElementById('pagePlano').style.display=x==='plano'?'block':'none';
+  document.getElementById('tabRH').className='tab'+(x==='rh'?' active':'');
+  document.getElementById('tabPlano').className='tab'+(x==='plano'?' active':'');
 }
 </script>
 <style>
@@ -70,6 +70,10 @@ td{border-bottom:1px solid #e5e7eb;padding:14px}
 .chip.active{background:#123a9c;color:#fff}
 .del{background:#fee2e2;color:#b91c1c;border:0;padding:9px 12px;border-radius:7px;font-weight:bold}
 .form{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.tambahrak{border:2px dashed #7aa5d2;border-radius:14px;padding:20px;margin-top:24px}
+.tambahrak label{font-weight:bold;color:#123a9c}
+.tambahrak input,.tambahrak select{margin:10px 0 18px}
+.upper{text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -94,96 +98,11 @@ td{border-bottom:1px solid #e5e7eb;padding:14px}
 <div class="head"><h1>1GCX (SIMPANG MARTAPURA)</h1><p>MANAJEMEN KONTROL JADWAL RETUR,<br>EXPIRED &amp; PLANO RAK</p></div>
 <div class="cloud">☁️ Connected to Firebase Singapore Cloud: smrp-martapura-app/list_rh</div>
 <button id="tabRH" class="tab active" onclick="showTab('rh')">📋 LIST RH (Retur &amp; Expired)<small id="countRH">Toko: 0 item • Gudang: 0 item</small></button>
-<button id="tabPlano" class="tab" onclick="showTab('plano')">📌 PLANO RAK TOKO<small id="countPlano">Plano: 0 / 125 rak</small></button>
+<button id="tabPlano" class="tab" onclick="showTab('plano')">📌 PLANO RAK TOKO<small id="countPlano">Plano: 0 / 0 rak</small></button>
 
 <div id="pageRH">
 <div class="section">🛒 AREA TOKO (Satuan Pcs/Eceran)</div>
 <div class="grid">
 <input id="inpNama" placeholder="Nama / Deskripsi Barang">
 <select id="inpKategori"></select>
-<input id="inpTgl" type="date">
-<input id="inpQty" type="number" placeholder="Qty (Pcs)">
-</div>
-<button class="btn green" onclick="tambah()">Tambah Ke Toko</button>
-<input id="inpCari" class="search" placeholder="🔍 Cari nama barang di tabel toko..." oninput="renderRH()"><br>
-<button class="btn blue" onclick="salin()">📋 Simpan &amp; Salin Semua Data Toko</button><br>
-<button class="btn red" onclick="bersihkan()">🧺 Bersihkan Tabel Toko</button>
-<div class="tablewrap"><table><thead><tr><th>No</th><th>Deskripsi Barang</th><th>Kategori</th><th>Tgl Expired</th><th>Qty</th><th>Aksi</th></tr></thead><tbody id="tbodyRH"></tbody></table></div>
-</div>
-
-<div id="pagePlano" style="display:none">
-<h2 style="color:#123a9c;margin-top:24px">📌 STATUS PLANO RAK TOKO</h2>
-<div id="syncText" style="color:#6b7280;font-style:italic;text-align:right;font-size:14px">Cloud Sync: Tersinkron</div>
-<div class="filter"><b>🏷️ Kategori:</b>
-<select id="filterKat" style="margin-top:10px" onchange="renderPlano()"><option>Semua Rak</option><option>FOOD</option><option>NON FOOD</option></select>
-<div style="margin-top:16px"><b>🔀 Sortir:</b><br>
-<button class="chip active" onclick="setSort('nama',this)">🔤 Nama Rak (A-Z)</button>
-<button class="chip" onclick="setSort('belum',this)">❌ Belum Plano</button>
-<button class="chip" onclick="setSort('sudah',this)">✅ Sudah Plano</button>
-<button class="chip" onclick="setSort('tanggal',this)">📅 Tanggal Terbaru</button></div></div>
-<div class="tablewrap"><table><thead><tr><th>Kode &amp; Deskripsi Rak</th><th>Kategori</th><th>Status Plano</th><th>Tgl Plano</th></tr></thead><tbody id="tbodyPlano"></tbody></table></div>
-</div>
-</div></div>
-
-<div id="page-ikt" class="page"><div class="wrap"><button class="back" onclick="goHome()">⬅️ Kembali ke Menu Utama</button><div class="head"><h1>IKT &amp; Sales Monitoring</h1><p>Laporan performa dan pencapaian sales</p></div><div class="form"><input type="date"><input placeholder="Target Sales"><input placeholder="Actual Sales"><button class="btn blue">Simpan</button></div></div></div>
-<div id="page-kasir" class="page"><div class="wrap"><button class="back" onclick="goHome()">⬅️ Kembali ke Menu Utama</button><div class="head"><h1>Monitoring Kasir</h1><p>Input actual, sisa target, &amp; laporan shift kasir</p></div><div class="form"><input placeholder="Nama Kasir"><select><option>Shift Pagi</option><option>Shift Sore</option></select><input placeholder="Actual"><input placeholder="Target"><button class="btn green">Simpan</button></div></div></div>
-<div id="page-settlement" class="page"><div class="wrap"><button class="back" onclick="goHome()">⬅️ Kembali ke Menu Utama</button><div class="head"><h1>Settlement</h1><p>Rekonsiliasi pembayaran, EDC, &amp; setoran kasir</p></div><div class="form"><input type="date"><input placeholder="Tunai"><input placeholder="EDC / Debit"><input placeholder="QRIS"><button class="btn blue">Simpan</button></div></div></div>
-<div id="page-salahkirim" class="page"><div class="wrap"><button class="back" onclick="goHome()">⬅️ Kembali ke Menu Utama</button><div class="head"><h1>Salah Kirim Warehouse</h1><p>Laporan item salah kirim</p></div><div class="form"><input placeholder="Nama Barang"><input placeholder="Qty"><textarea placeholder="Keterangan"></textarea><button class="btn green">Simpan ke Google Sheet</button><button class="btn blue" onclick="window.print()">🖨️ Print PDF</button></div></div></div>
-
-<script>
-var rh=[]; try{rh=JSON.parse(localStorage.getItem('rh')||'[]')}catch(e){}
-var plano=null; try{plano=JSON.parse(localStorage.getItem('plano')||'null')}catch(e){}
-var sortMode='nama';
-if(!plano){plano=[];var h=['AA','AB','AC','AD','AE'];
- for(var i=1;i<=125;i++)plano.push({kode:h[Math.floor((i-1)/25)]+((i-1)%25+1),deskripsi:'REG BEVERAGES '+i,kategori:'FOOD • Beverages / Chiller',sudah:false,tgl:''});}
-var kat=document.getElementById('inpKategori');
-for(var j=1;j<=20;j++){var o=document.createElement('option');o.text='RH'+j;kat.add(o)}
-kat.value='RH14';
-function el(id){return document.getElementById(id)}
-function save(){try{localStorage.setItem('rh',JSON.stringify(rh));localStorage.setItem('plano',JSON.stringify(plano))}catch(e){}}
-function tambah(){
- if(!el('inpNama').value||!el('inpTgl').value||!el('inpQty').value)return alert('Lengkapi nama, tanggal, dan qty');
- rh.push({nama:el('inpNama').value,kategori:kat.value,tgl:el('inpTgl').value,qty:el('inpQty').value});
- el('inpNama').value='';el('inpQty').value='';save();renderRH();
-}
-function renderRH(){
- var q=el('inpCari').value.toLowerCase(),html='',no=1;
- for(var i=0;i<rh.length;i++){var x=rh[i];
-  if(x.nama.toLowerCase().indexOf(q)>-1)
-  html+='<tr><td>'+(no++)+'</td><td><b>'+x.nama+'</b></td><td>'+x.kategori+'</td><td>'+x.tgl+'</td><td>'+x.qty+'</td><td><button class="del" onclick="hapus('+i+')">Hapus</button></td></tr>';
- }
- el('tbodyRH').innerHTML=html||'<tr><td colspan="6">Belum ada data</td></tr>';
- el('countRH').textContent='Toko: '+rh.length+' item • Gudang: 0 item';
-}
-function hapus(i){if(confirm('Hapus item ini?')){rh.splice(i,1);save();renderRH()}}
-function bersihkan(){if(confirm('Bersihkan semua tabel toko?')){rh=[];save();renderRH()}}
-function salin(){
- var t='LIST RH TOKO\n';
- for(var i=0;i<rh.length;i++)t+=(i+1)+'. '+rh[i].nama+' | '+rh[i].kategori+' | Exp: '+rh[i].tgl+' | Qty: '+rh[i].qty+'\n';
- if(navigator.clipboard)navigator.clipboard.writeText(t);
- alert('Data berhasil disalin');
-}
-function setSort(m,btn){sortMode=m;var c=document.querySelectorAll('.chip');
- for(var i=0;i<c.length;i++)c[i].className='chip';btn.className='chip active';renderPlano()}
-function renderPlano(){
- var d=plano.slice(),f=el('filterKat').value;
- if(f!=='Semua Rak')d=d.filter(function(x){return x.kategori.indexOf(f)===0});
- if(sortMode==='nama')d.sort(function(a,b){return a.kode.localeCompare(b.kode)});
- if(sortMode==='belum')d.sort(function(a,b){return a.sudah-b.sudah});
- if(sortMode==='sudah')d.sort(function(a,b){return b.sudah-a.sudah});
- if(sortMode==='tanggal')d.sort(function(a,b){return (b.tgl||'').localeCompare(a.tgl||'')});
- var html='';
- for(var i=0;i<d.length;i++){var x=d[i],idx=plano.indexOf(x);
-  html+='<tr><td><b style="color:#123a9c;font-size:20px">'+x.kode+'</b><br><small>'+x.deskripsi+'</small></td><td><span class="badge">'+x.kategori+'</span></td><td><button class="status '+(x.sudah?'sudah':'belum')+'" onclick="togglePlano('+idx+')">'+(x.sudah?'✓ Sudah':'✕ Belum')+'</button></td><td>'+(x.tgl||'-')+'</td></tr>';
- }
- el('tbodyPlano').innerHTML=html;
- var s=0;for(var k=0;k<plano.length;k++)if(plano[k].sudah)s++;
- el('countPlano').textContent='Plano: '+s+' / 125 rak';
- el('syncText').textContent='Cloud Sync: Tersinkron ('+s+' rak tersimpan)';
-}
-function togglePlano(i){plano[i].sudah=!plano[i].sudah;
- plano[i].tgl=plano[i].sudah?new Date().toISOString().slice(0,10):'';save();renderPlano()}
-renderRH();renderPlano();
-</script>
-</body>
-</html>
+<input
