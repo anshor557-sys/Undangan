@@ -7,22 +7,22 @@
 <script>
 function openPage(id){
   document.getElementById('home').style.display='none';
-  var p=document.querySelectorAll('.page');
-  for(var i=0;i<p.length;i++)p[i].style.display='none';
+  var pages=document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++) pages[i].style.display='none';
   document.getElementById('page-'+id).style.display='block';
   window.scrollTo(0,0);
 }
 function goHome(){
-  var p=document.querySelectorAll('.page');
-  for(var i=0;i<p.length;i++)p[i].style.display='none';
+  var pages=document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++) pages[i].style.display='none';
   document.getElementById('home').style.display='block';
   window.scrollTo(0,0);
 }
 function showTab(x){
-  document.getElementById('pageRH').style.display=x==='rh'?'block':'none';
-  document.getElementById('pagePlano').style.display=x==='plano'?'block':'none';
-  document.getElementById('tabRH').className='tab'+(x==='rh'?' active':'');
-  document.getElementById('tabPlano').className='tab'+(x==='plano'?' active':'');
+  document.getElementById('pageRH').style.display = x==='rh' ? 'block' : 'none';
+  document.getElementById('pagePlano').style.display = x==='plano' ? 'block' : 'none';
+  document.getElementById('tabRH').className = 'tab' + (x==='rh' ? ' active' : '');
+  document.getElementById('tabPlano').className = 'tab' + (x==='plano' ? ' active' : '');
 }
 </script>
 <style>
@@ -86,23 +86,4 @@ td{border-bottom:1px solid #e5e7eb;padding:14px}
 </header>
 <main class="menu">
 <div class="card c1" onclick="openPage('listrh')"><div class="icon">📋</div><div><h2>ListRH</h2><p>Akses data administrasi ListRH.</p></div></div>
-<div class="card c2" onclick="openPage('ikt')"><div class="icon">📊</div><div><h2>IKT &amp; Sales Monitoring</h2><p>Laporan performa dan pencapaian sales.</p></div></div>
-<div class="card c3" onclick="openPage('kasir')"><div class="icon">🧾</div><div><h2>Monitoring Kasir</h2><p>Input actual, sisa target, &amp; laporan shift kasir.</p></div></div>
-<div class="card c4" onclick="openPage('settlement')"><div class="icon">💵</div><div><h2>Settlement</h2><p>Rekonsiliasi pembayaran, EDC, &amp; setoran kasir.</p></div></div>
-<div class="card c5" onclick="openPage('salahkirim')"><div class="icon">🚚</div><div><h2>Salah Kirim Warehouse</h2><p>Laporan item salah kirim, simpan ke Google Sheet &amp; Print PDF.</p></div></div>
-</main>
-</div>
-
-<div id="page-listrh" class="page"><div class="wrap">
-<button class="back" onclick="goHome()">⬅️ Kembali ke Menu Utama</button>
-<div class="head"><h1>1GCX (SIMPANG MARTAPURA)</h1><p>MANAJEMEN KONTROL JADWAL RETUR,<br>EXPIRED &amp; PLANO RAK</p></div>
-<div class="cloud">☁️ Connected to Firebase Singapore Cloud: smrp-martapura-app/list_rh</div>
-<button id="tabRH" class="tab active" onclick="showTab('rh')">📋 LIST RH (Retur &amp; Expired)<small id="countRH">Toko: 0 item • Gudang: 0 item</small></button>
-<button id="tabPlano" class="tab" onclick="showTab('plano')">📌 PLANO RAK TOKO<small id="countPlano">Plano: 0 / 0 rak</small></button>
-
-<div id="pageRH">
-<div class="section">🛒 AREA TOKO (Satuan Pcs/Eceran)</div>
-<div class="grid">
-<input id="inpNama" placeholder="Nama / Deskripsi Barang">
-<select id="inpKategori"></select>
-<input
+<div class="card c2" onclick="openPage('ikt')"><div class="icon
