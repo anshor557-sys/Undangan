@@ -10,9 +10,12 @@
       --green-header: #538135;
       --brown-total: #7f4f24;
       --cream-input: #f8e8b0;
-      --yellow-input: #ffff66;
+      --yellow-input: #ffff00;
       --red-arrow: #c00000;
-      --border-color: #cbd5e1;
+      --pink-cell: #f4cccc;
+      --green-soft: #d9ead3;
+      --blue-soft: #cfe2f3;
+      --border-color: #666;
       --bg-page: #f1f5f9;
       --card-bg: #ffffff;
     }
@@ -30,7 +33,7 @@
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       background: var(--card-bg);
       padding: 20px;
@@ -38,39 +41,35 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
 
-    /* Header */
-    .header {
+    /* =========================================
+       TAMPILAN LAYAR: PANEL PENGINPUTAN
+       ========================================= */
+    .screen-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       border-bottom: 2px solid #e2e8f0;
       padding-bottom: 12px;
     }
 
-    .header h1 {
+    .screen-header h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
     }
 
-    .header h1 span.red {
-      color: var(--red-arrow);
-    }
-
-    .header h2 {
-      margin: 4px 0 0;
-      font-size: 14px;
+    .screen-header h1 span.red { color: var(--red-arrow); }
+    .screen-header h2 {
+      margin: 2px 0 0;
+      font-size: 13px;
       font-weight: 700;
       color: #475569;
     }
 
-    .actions {
-      display: flex;
-      gap: 8px;
-    }
+    .actions { display: flex; gap: 8px; }
 
     button {
       border: none;
@@ -80,26 +79,14 @@
       font-weight: 600;
       cursor: pointer;
     }
+    button:hover { opacity: 0.9; }
+    .btn-reset { background: #e2e8f0; color: #1e293b; }
+    .btn-print { background: var(--blue-header); color: #fff; }
 
-    button:hover {
-      opacity: 0.9;
-    }
-
-    .btn-reset {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-
-    .btn-print {
-      background: var(--blue-header);
-      color: #fff;
-    }
-
-    /* Panel Penginputan */
     .input-panel {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 24px;
     }
 
@@ -111,8 +98,8 @@
     }
 
     .panel-card h3 {
-      margin: 0 0 12px;
-      font-size: 14px;
+      margin: 0 0 10px;
+      font-size: 13px;
       font-weight: 800;
       color: #0f172a;
       display: flex;
@@ -121,21 +108,12 @@
     }
 
     .badge-cream {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      background: var(--cream-input);
-      border: 1px solid #64748b;
-      border-radius: 2px;
+      display: inline-block; width: 12px; height: 12px;
+      background: var(--cream-input); border: 1px solid #64748b; border-radius: 2px;
     }
-
     .badge-yellow {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      background: var(--yellow-input);
-      border: 1px solid #64748b;
-      border-radius: 2px;
+      display: inline-block; width: 12px; height: 12px;
+      background: var(--yellow-input); border: 1px solid #64748b; border-radius: 2px;
     }
 
     .form-grid {
@@ -144,45 +122,15 @@
       gap: 10px;
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .form-group label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-    }
-
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 11px; font-weight: 700; color: #334155; }
     .form-group input {
-      padding: 8px 10px;
-      border: 1px solid #94a3b8;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 700;
-      background: var(--cream-input);
-      outline: none;
+      padding: 7px 9px; border: 1px solid #94a3b8; border-radius: 6px;
+      font-size: 14px; font-weight: 700; background: var(--cream-input); outline: none;
     }
-
-    .form-group input.yellow {
-      background: var(--yellow-input);
-    }
-
-    .form-group input:focus {
-      border-color: var(--blue-header);
-      box-shadow: 0 0 0 2px rgba(11, 111, 164, 0.2);
-    }
-
     .form-result {
-      padding: 8px 10px;
-      border: 1px dashed #64748b;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 800;
-      background: #fff;
-      color: var(--red-arrow);
+      padding: 7px 9px; border: 1px dashed #64748b; border-radius: 6px;
+      font-size: 14px; font-weight: 800; background: #fff; color: var(--red-arrow);
     }
 
     .ikt-row {
@@ -190,148 +138,311 @@
       grid-template-columns: 105px 1fr 1fr;
       gap: 8px;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-
-    .ikt-row .ind-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: #1e293b;
-    }
-
+    .ikt-row .ind-name { font-size: 12px; font-weight: 700; color: #1e293b; }
     .ikt-row input {
-      width: 100%;
-      padding: 7px 8px;
-      border: 1px solid #94a3b8;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      background: var(--cream-input);
-      text-align: right;
+      width: 100%; padding: 6px 8px; border: 1px solid #94a3b8; border-radius: 6px;
+      font-size: 13px; font-weight: 700; background: var(--cream-input); text-align: right;
     }
+    .ikt-head { font-size: 11px; font-weight: 700; color: #475569; text-align: center; }
 
-    .ikt-head {
-      font-size: 11px;
-      font-weight: 700;
-      color: #475569;
-      text-align: center;
-      margin-bottom: 4px;
-    }
-
-    /* Tabel Hasil Simulasi */
-    .table-wrapper {
+    /* =========================================
+       AREA LAPORAN / CETAK PDF (PERSIS GAMBAR)
+       ========================================= */
+    .report-sheet {
+      background: #fff;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
       overflow-x: auto;
-      margin-top: 8px;
     }
 
+    .report-inner {
+      min-width: 980px;
+      position: relative;
+    }
+
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .report-title h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      color: #000;
+      letter-spacing: 0.3px;
+    }
+    .report-title h1 span.red { color: var(--red-arrow); }
+    .report-title h2 {
+      margin: 2px 0 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #000;
+    }
+
+    /* Tabel Hari Kerja Kanan Atas */
+    .tf-wrap {
+      display: flex;
+      align-items: flex-start;
+      margin-right: 170px;
+    }
+
+    table.tf-table {
+      border-collapse: collapse;
+      width: 280px;
+    }
+    table.tf-table td {
+      border: 1px solid #444;
+      padding: 4px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #000;
+    }
+    table.tf-table td.val {
+      width: 72px;
+      text-align: center;
+      font-weight: 700;
+    }
+    table.tf-table td.red-txt { color: var(--red-arrow); }
+
+    .tf-arrows {
+      display: flex;
+      flex-direction: column;
+      margin-left: 6px;
+    }
+    .tf-arrows .arr-row {
+      height: 28px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Tabel Utama */
     table.sim-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 880px;
+      table-layout: fixed;
     }
 
     table.sim-table th,
     table.sim-table td {
-      border: 1px solid #94a3b8;
-      padding: 8px;
+      border: 1px solid var(--border-color);
+      padding: 5px 6px;
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
+      color: #000;
+    }
+
+    tr.arrow-row td {
+      border: none !important;
+      padding: 0 0 4px 0;
+      height: 46px;
+      vertical-align: bottom;
     }
 
     th.hdr-blue {
-      background: var(--blue-header);
-      color: #fff;
+      background: var(--blue-header) !important;
+      color: #fff !important;
       font-weight: 700;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     th.hdr-green {
-      background: var(--green-header);
-      color: #fff;
+      background: var(--green-header) !important;
+      color: #fff !important;
       font-weight: 700;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     td.indikator {
       font-weight: 700;
-      text-align: left;
-      padding-left: 12px;
-      background: #f8fafc;
+      text-align: center;
+      background: #fff;
     }
 
     td.cream-cell {
-      background: var(--cream-input);
-      font-weight: 700;
+      background: var(--cream-input) !important;
+      font-weight: 600;
       text-align: right;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     td.yellow-cell {
-      background: var(--yellow-input);
-      font-weight: 700;
+      background: var(--yellow-input) !important;
+      font-weight: 600;
+      text-align: center;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    td.num-right {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    td.acv-red {
+      background: var(--pink-cell) !important;
+      font-weight: 600;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    td.acv-green {
+      background: var(--green-soft) !important;
+      font-weight: 600;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     tr.total-row td {
-      background: var(--brown-total);
-      color: #fff;
+      background: var(--brown-total) !important;
+      color: #fff !important;
       font-weight: 800;
+      font-size: 14px;
+      border-color: var(--brown-total);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    tr.total-row td.total-point-box {
+      background: #fff !important;
+      color: #000 !important;
+      border: 1px solid #666 !important;
       font-size: 15px;
     }
 
-    .status-box {
+    tr.total-row td.status-cell {
+      background: #fff !important;
+      color: #000 !important;
+      border: none !important;
+      border-bottom: 2px solid #000 !important;
+      font-size: 15px;
       font-weight: 800;
+      text-align: center;
+      vertical-align: bottom;
+      padding-bottom: 4px;
+    }
+
+    /* Area Bawah: Keterangan + Panah Lengkung Merah */
+    .report-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 8px;
+      min-height: 120px;
+    }
+
+    .legend {
+      width: 460px;
+      margin-top: 6px;
+    }
+    .legend-title {
       font-size: 14px;
-      min-width: 170px;
+      font-weight: 600;
+      text-decoration: underline;
+      margin-bottom: 6px;
+      margin-left: 55px;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2px;
+      font-size: 13px;
+      font-style: italic;
+    }
+    .swatch {
+      width: 98px;
+      height: 19px;
+      border: 1px solid #555;
+      margin-right: 6px;
+      flex-shrink: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .swatch.cream { background: var(--cream-input) !important; }
+    .swatch.yellow { background: var(--yellow-input) !important; }
+    .swatch.blue { background: var(--blue-soft) !important; }
+    .swatch.arrow {
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 4px;
     }
 
-    .status-ok {
-      background: #dcfce7 !important;
-      color: #166534 !important;
-      border-color: #86efac !important;
-    }
-
-    .status-warn {
-      background: #fee2e2 !important;
-      color: #991b1b !important;
-      border-color: #fca5a5 !important;
+    .curved-arrow-wrap {
+      width: 420px;
+      margin-right: 70px;
+      margin-top: -2px;
     }
 
     input::-webkit-outer-spin-button,
-    input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type=number] {
-      -moz-appearance: textfield;
+    input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+
+    /* =========================================
+       ATURAN CETAK PDF (LANDSCAPE A4)
+       ========================================= */
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
     }
 
     @media print {
       body {
-        background: #fff;
-        padding: 0;
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
       }
       .container {
-        box-shadow: none;
-        padding: 10px;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
       }
-      .actions, .input-panel {
-        display: none;
+      .screen-header,
+      .input-panel {
+        display: none !important;
+      }
+      .report-sheet {
+        border: none !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      .report-inner {
+        min-width: 100% !important;
+        width: 100% !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Header -->
-    <div class="header">
+    <!-- HEADER & TOMBOL (Hanya tampil di layar) -->
+    <div class="screen-header">
       <div>
         <h1>SIMULASI <span class="red">PENAWARAN LANGSUNG</span></h1>
-        <h2>BRANCH BANJARMASIN</h2>
+        <h2>BRANCH BANJARMASIN — Mode Input &amp; Cetak PDF</h2>
       </div>
       <div class="actions">
         <button type="button" class="btn-reset" onclick="resetDefault()">Reset Default</button>
-        <button type="button" class="btn-print" onclick="window.print()">Cetak / PDF</button>
+        <button type="button" class="btn-print" onclick="window.print()">Cetak / Simpan PDF</button>
       </div>
     </div>
 
-    <!-- PANEL PENGINPUTAN -->
+    <!-- PANEL PENGINPUTAN (Disembunyikan otomatis saat cetak PDF) -->
     <div class="input-panel">
       <!-- 1. Input Hari Kerja -->
       <div class="panel-card">
@@ -386,7 +497,7 @@
         </div>
       </div>
 
-      <!-- 3. Input Target Baru / Actual per Hari (Best Estimate) -->
+      <!-- 3. Input Target Baru / Actual per Hari -->
       <div class="panel-card">
         <h3><span class="badge-yellow"></span> 3. Input Target Baru / Hari (BE)</h3>
         <div class="ikt-row ikt-head" style="grid-template-columns: 110px 1fr 1fr;">
@@ -412,98 +523,218 @@
       </div>
     </div>
 
-    <!-- TABEL HASIL SIMULASI -->
-    <div class="table-wrapper">
-      <table class="sim-table">
-        <thead>
-          <tr>
-            <th class="hdr-blue" rowspan="2">INDIKATOR</th>
-            <th class="hdr-blue" rowspan="2">BOBOT</th>
-            <th class="hdr-blue" colspan="6">ACTUAL SEKARANG</th>
-            <th class="hdr-green" colspan="3">BEST ESTIMATE (BE) SISA HARI KERJA</th>
-            <th style="border:none; background:transparent;"></th>
-          </tr>
-          <tr>
-            <th class="hdr-blue">TARGET</th>
-            <th class="hdr-blue">ACTUAL</th>
-            <th class="hdr-blue">ACTUAL /HARI</th>
-            <th class="hdr-blue">ACV%</th>
-            <th class="hdr-blue">ACV TF</th>
-            <th class="hdr-blue">POIN</th>
-            <th class="hdr-green">TARGET BARU /HARI</th>
-            <th class="hdr-green">ACV%</th>
-            <th class="hdr-green">POIN</th>
-            <th style="border:none; background:transparent;"></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="indikator">APC VS TARGET</td>
-            <td>25</td>
-            <td class="cream-cell" id="out_t_apc">67,698</td>
-            <td class="cream-cell" id="out_a_apc">63,633</td>
-            <td>-</td>
-            <td id="acv_apc">94%</td>
-            <td>-</td>
-            <td id="poin_apc">23</td>
-            <td>-</td>
-            <td id="be_acv_apc">94%</td>
-            <td id="be_poin_apc">23</td>
-            <td style="border:none;"></td>
-          </tr>
-          <tr>
-            <td class="indikator">PWP</td>
-            <td>25</td>
-            <td class="cream-cell" id="out_t_pwp">1,436</td>
-            <td class="cream-cell" id="out_a_pwp">1,381</td>
-            <td id="ah_pwp">49</td>
-            <td id="acv_pwp">96%</td>
-            <td id="acvtf_pwp">103.0%</td>
-            <td id="poin_pwp">24</td>
-            <td class="yellow-cell" id="out_tb_pwp">50</td>
-            <td id="be_acv_pwp">103%</td>
-            <td id="be_poin_pwp">26</td>
-            <td style="border:none;"></td>
-          </tr>
-          <tr>
-            <td class="indikator">PSM</td>
-            <td>20</td>
-            <td class="cream-cell" id="out_t_psm">3,077</td>
-            <td class="cream-cell" id="out_a_psm">2,742</td>
-            <td id="ah_psm">98</td>
-            <td id="acv_psm">89%</td>
-            <td id="acvtf_psm">95.5%</td>
-            <td id="poin_psm">18</td>
-            <td class="yellow-cell" id="out_tb_psm">30</td>
-            <td id="be_acv_psm">91%</td>
-            <td id="be_poin_psm">18</td>
-            <td style="border:none;"></td>
-          </tr>
-          <tr>
-            <td class="indikator">SERBA GRATIS</td>
-            <td>30</td>
-            <td class="cream-cell" id="out_t_sg">237</td>
-            <td class="cream-cell" id="out_a_sg">186</td>
-            <td id="ah_sg">7</td>
-            <td id="acv_sg">78%</td>
-            <td id="acvtf_sg">84.1%</td>
-            <td id="poin_sg">24</td>
-            <td class="yellow-cell" id="out_tb_sg">50</td>
-            <td id="be_acv_sg">121%</td>
-            <td id="be_poin_sg">36</td>
-            <td style="border:none;"></td>
-          </tr>
-          <tr class="total-row">
-            <td>TOTAL</td>
-            <td>100</td>
-            <td colspan="5"></td>
-            <td id="total_poin">89</td>
-            <td colspan="2"></td>
-            <td id="total_be_poin">104</td>
-            <td id="status_badge" class="status-box status-ok">OKE, GASS MASUK !</td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- ==========================================================
+         AREA CETAK PDF (Tampilan persis seperti gambar referensi)
+         ========================================================== -->
+    <div class="report-sheet">
+      <div class="report-inner">
+        <!-- Baris Atas: Judul + Tabel Hari Kerja + Panah Merah -->
+        <div class="report-top">
+          <div class="report-title">
+            <h1>SIMULASI <span class="red">PENAWARAN LANGSUNG</span></h1>
+            <h2>BRANCH BANJARMASIN</h2>
+          </div>
+
+          <div class="tf-wrap">
+            <table class="tf-table">
+              <tr>
+                <td>Hari Kerja Total</td>
+                <td class="val" id="out_hkTotal">30</td>
+              </tr>
+              <tr>
+                <td>Hari Kerja Berjalan</td>
+                <td class="val" id="out_hkBerjalan">28</td>
+              </tr>
+              <tr>
+                <td class="red-txt">Hari Kerja Sisa</td>
+                <td class="val red-txt" id="out_hkSisa">2</td>
+              </tr>
+              <tr>
+                <td>Time Factor (TF)</td>
+                <td class="val" id="out_tfVal">93.3%</td>
+              </tr>
+            </table>
+            <div class="tf-arrows">
+              <div class="arr-row">
+                <svg width="40" height="18" viewBox="0 0 40 18">
+                  <path d="M39 6 H14 V1 L1 9 L14 17 V12 H39 Z" fill="#c00000"/>
+                </svg>
+              </div>
+              <div class="arr-row">
+                <svg width="40" height="18" viewBox="0 0 40 18">
+                  <path d="M39 6 H14 V1 L1 9 L14 17 V12 H39 Z" fill="#c00000"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Utama -->
+        <table class="sim-table">
+          <colgroup>
+            <col style="width: 11.5%;"> <!-- INDIKATOR -->
+            <col style="width: 6.5%;">  <!-- BOBOT -->
+            <col style="width: 7.5%;">  <!-- TARGET -->
+            <col style="width: 7.5%;">  <!-- ACTUAL -->
+            <col style="width: 7%;">    <!-- ACTUAL/HARI -->
+            <col style="width: 6%;">    <!-- ACV% -->
+            <col style="width: 6%;">    <!-- ACV TF -->
+            <col style="width: 5.5%;">  <!-- POIN -->
+            <col style="width: 14.5%;"> <!-- TARGET BARU/HARI -->
+            <col style="width: 6%;">    <!-- BE ACV% -->
+            <col style="width: 5.5%;">  <!-- BE POIN -->
+            <col style="width: 16.5%;"> <!-- STATUS -->
+          </colgroup>
+          <thead>
+            <tr class="arrow-row">
+              <td></td>
+              <td></td>
+              <td>
+                <svg width="20" height="38" viewBox="0 0 20 38">
+                  <path d="M7 1 H13 V25 H18 L10 37 L2 25 H7 Z" fill="#c00000"/>
+                </svg>
+              </td>
+              <td>
+                <svg width="20" height="38" viewBox="0 0 20 38">
+                  <path d="M7 1 H13 V25 H18 L10 37 L2 25 H7 Z" fill="#c00000"/>
+                </svg>
+              </td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>
+                <svg width="20" height="38" viewBox="0 0 20 38">
+                  <path d="M7 1 H13 V25 H18 L10 37 L2 25 H7 Z" fill="#c00000"/>
+                </svg>
+              </td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <th class="hdr-blue" rowspan="2" style="background:none; border-top:none; border-left:none;"></th>
+              <th class="hdr-blue" rowspan="2" style="background:none; border-top:none;"></th>
+              <th class="hdr-blue" colspan="6">ACTUAL SEKARANG</th>
+              <th class="hdr-green" colspan="3" style="font-size:12px;">BEST ESTIMATE (BE) SISA HARI KERJA</th>
+              <th style="border:none; background:none;"></th>
+            </tr>
+            <tr>
+              <th class="hdr-blue">TARGET</th>
+              <th class="hdr-blue">ACTUAL</th>
+              <th class="hdr-blue">ACTUAL<br>/HARI</th>
+              <th class="hdr-blue">ACV%</th>
+              <th class="hdr-blue">ACV<br>TF</th>
+              <th class="hdr-blue">POIN</th>
+              <th class="hdr-green">TARGET BARU<br>/HARI</th>
+              <th class="hdr-green">ACV%</th>
+              <th class="hdr-green">POIN</th>
+              <th style="border:none; background:none;"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Header Label INDIKATOR & BOBOT Overlay via JS/CSS trick not needed: put directly in row -->
+            <tr>
+              <td class="indikator">APC VS TARGET</td>
+              <td>25</td>
+              <td class="cream-cell" id="out_t_apc">67,698</td>
+              <td class="cream-cell" id="out_a_apc">63,633</td>
+              <td></td>
+              <td class="acv-red" id="acv_apc">94%</td>
+              <td></td>
+              <td id="poin_apc">23</td>
+              <td></td>
+              <td class="acv-red" id="be_acv_apc">94%</td>
+              <td id="be_poin_apc">23</td>
+              <td style="border:none;"></td>
+            </tr>
+            <tr>
+              <td class="indikator">PWP</td>
+              <td>25</td>
+              <td class="cream-cell" id="out_t_pwp">1,436</td>
+              <td class="cream-cell" id="out_a_pwp">1,381</td>
+              <td class="num-right" id="ah_pwp">49</td>
+              <td class="acv-red" id="acv_pwp">96%</td>
+              <td class="acv-green" id="acvtf_pwp">103.0%</td>
+              <td id="poin_pwp">24</td>
+              <td class="yellow-cell" id="out_tb_pwp">50</td>
+              <td class="acv-green" id="be_acv_pwp">103%</td>
+              <td id="be_poin_pwp">26</td>
+              <td style="border:none;"></td>
+            </tr>
+            <tr>
+              <td class="indikator">PSM</td>
+              <td>20</td>
+              <td class="cream-cell" id="out_t_psm">3,077</td>
+              <td class="cream-cell" id="out_a_psm">2,742</td>
+              <td class="num-right" id="ah_psm">98</td>
+              <td class="acv-red" id="acv_psm">89%</td>
+              <td class="acv-red" id="acvtf_psm">95.5%</td>
+              <td id="poin_psm">18</td>
+              <td class="yellow-cell" id="out_tb_psm">30</td>
+              <td class="acv-red" id="be_acv_psm">91%</td>
+              <td id="be_poin_psm">18</td>
+              <td style="border:none;"></td>
+            </tr>
+            <tr>
+              <td class="indikator">SERBA GRATIS</td>
+              <td>30</td>
+              <td class="cream-cell" id="out_t_sg">237</td>
+              <td class="cream-cell" id="out_a_sg">186</td>
+              <td class="num-right" id="ah_sg">7</td>
+              <td class="acv-red" id="acv_sg">78%</td>
+              <td class="acv-red" id="acvtf_sg">84.1%</td>
+              <td id="poin_sg">24</td>
+              <td class="yellow-cell" id="out_tb_sg">50</td>
+              <td class="acv-green" id="be_acv_sg">121%</td>
+              <td id="be_poin_sg">36</td>
+              <td style="border:none;"></td>
+            </tr>
+            <tr class="total-row">
+              <td>TOTAL</td>
+              <td>100</td>
+              <td colspan="5"></td>
+              <td class="total-point-box" id="total_poin">89</td>
+              <td colspan="2"></td>
+              <td class="total-point-box" id="total_be_poin">104</td>
+              <td class="status-cell" id="status_badge">OKE, GASS MASUK !</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Baris Bawah: Keterangan + Panah Lengkung Merah -->
+        <div class="report-bottom">
+          <div class="legend">
+            <div class="legend-title">Keterangan:</div>
+            <div class="legend-row">
+              <div class="swatch cream"></div>
+              <span>INPUT dari IKT Online</span>
+            </div>
+            <div class="legend-row">
+              <div class="swatch yellow"></div>
+              <span>INPUT BEST ESTIMATE / mau kejar berapa</span>
+            </div>
+            <div class="legend-row">
+              <div class="swatch blue"></div>
+              <span>Target baru yang harus dikejar di sisa hari kerja</span>
+            </div>
+            <div class="legend-row">
+              <div class="swatch arrow">
+                <svg width="48" height="16" viewBox="0 0 48 16">
+                  <path d="M1 5 H35 V1 L47 8 L35 15 V11 H1 Z" fill="#c00000"/>
+                </svg>
+              </div>
+              <span>Tanda panah: INPUT</span>
+            </div>
+          </div>
+
+          <div class="curved-arrow-wrap">
+            <svg viewBox="0 0 420 115" width="100%" height="110">
+              <path d="M 10,2 Q 165,175 375,20 L 363,8 L 402,2 L 392,42 L 382,28 Q 165,205 10,2 Z" fill="#c00000" />
+            </svg>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -516,6 +747,15 @@
       t_psm: 3077,  a_psm: 2742, tb_psm: 30,
       t_sg: 237,    a_sg: 186,   tb_sg: 50
     };
+
+    // Tambahkan teks INDIKATOR dan BOBOT di sel header biru kiri
+    (function fixHeaders() {
+      const firstRow = document.querySelector(".sim-table thead tr:nth-child(2)");
+      firstRow.children[0].textContent = "INDIKATOR";
+      firstRow.children[0].style.background = "#0b6fa4";
+      firstRow.children[1].textContent = "BOBOT";
+      firstRow.children[1].style.background = "#0b6fa4";
+    })();
 
     function num(id) {
       return parseFloat(document.getElementById(id).value) || 0;
@@ -530,6 +770,10 @@
       return (val * 100).toFixed(dec) + "%";
     }
 
+    function setAcvColor(el, val) {
+      el.className = val >= 1 ? "acv-green" : "acv-red";
+    }
+
     function hitung() {
       const hkTotal = Math.max(1, num("hkTotal"));
       const hkBerjalan = Math.max(0, Math.min(hkTotal, num("hkBerjalan")));
@@ -539,6 +783,11 @@
       document.getElementById("box_hkSisa").textContent = hkSisa;
       document.getElementById("box_tfVal").textContent = fmtPct(tf, 1);
 
+      document.getElementById("out_hkTotal").textContent = hkTotal;
+      document.getElementById("out_hkBerjalan").textContent = hkBerjalan;
+      document.getElementById("out_hkSisa").textContent = hkSisa;
+      document.getElementById("out_tfVal").textContent = fmtPct(tf, 1);
+
       // 1. APC VS TARGET (Bobot 25)
       const t_apc = num("t_apc"), a_apc = num("a_apc");
       const acv_apc = t_apc > 0 ? a_apc / t_apc : 0;
@@ -546,9 +795,14 @@
 
       document.getElementById("out_t_apc").textContent = fmtNum(t_apc);
       document.getElementById("out_a_apc").textContent = fmtNum(a_apc);
-      document.getElementById("acv_apc").textContent = fmtPct(acv_apc, 0);
+      const acvApcEl = document.getElementById("acv_apc");
+      acvApcEl.textContent = fmtPct(acv_apc, 0);
+      setAcvColor(acvApcEl, acv_apc);
+
       document.getElementById("poin_apc").textContent = Math.round(poin_apc_raw);
-      document.getElementById("be_acv_apc").textContent = fmtPct(acv_apc, 0);
+      const beAcvApcEl = document.getElementById("be_acv_apc");
+      beAcvApcEl.textContent = fmtPct(acv_apc, 0);
+      setAcvColor(beAcvApcEl, acv_apc);
       document.getElementById("be_poin_apc").textContent = Math.round(poin_apc_raw);
 
       // 2. Indikator Harian
@@ -571,10 +825,21 @@
         document.getElementById("out_tb_" + key).textContent = fmtNum(tb);
         document.getElementById("box_ah_" + key).textContent = Math.round(ah);
         document.getElementById("ah_" + key).textContent = Math.round(ah);
-        document.getElementById("acv_" + key).textContent = fmtPct(acv, 0);
-        document.getElementById("acvtf_" + key).textContent = fmtPct(acvtf, 1);
+
+        const acvEl = document.getElementById("acv_" + key);
+        acvEl.textContent = fmtPct(acv, 0);
+        setAcvColor(acvEl, acv);
+
+        const acvtfEl = document.getElementById("acvtf_" + key);
+        acvtfEl.textContent = fmtPct(acvtf, 1);
+        setAcvColor(acvtfEl, acvtf);
+
         document.getElementById("poin_" + key).textContent = Math.round(poinRaw);
-        document.getElementById("be_acv_" + key).textContent = fmtPct(beAcv, 0);
+
+        const beAcvEl = document.getElementById("be_acv_" + key);
+        beAcvEl.textContent = fmtPct(beAcv, 0);
+        setAcvColor(beAcvEl, beAcv);
+
         document.getElementById("be_poin_" + key).textContent = Math.round(bePoinRaw);
 
         return { poinRaw, bePoinRaw };
@@ -593,10 +858,8 @@
       const badge = document.getElementById("status_badge");
       if (totalBePoin >= 100) {
         badge.textContent = "OKE, GASS MASUK !";
-        badge.className = "status-box status-ok";
       } else {
-        badge.textContent = "BELUM MASUK, KEJAR LAGI!";
-        badge.className = "status-box status-warn";
+        badge.textContent = "BELUM MASUK, KEJAR!";
       }
     }
 
